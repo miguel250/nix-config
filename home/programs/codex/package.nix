@@ -3,15 +3,15 @@
   lib,
 }:
 let
-  codexVersion = "0.171.0";
+  codexVersion = "0.173.0";
   codexReleaseAssets = {
     x86_64-linux = {
       url = "https://github.com/openai/codex/releases/download/rust-v${codexVersion}/codex-package-x86_64-unknown-linux-musl.tar.gz";
-      hash = "sha256-g5HWd1dJa/0UiT7KbL8MlplL8mJ1Zv8fAY9wYAye9rM=";
+      hash = "sha256-nqNmnIh43mV42K2GZTNi2fBrK8KFJHoVhXp/hFzhPew=";
     };
     aarch64-darwin = {
       url = "https://github.com/openai/codex/releases/download/rust-v${codexVersion}/codex-package-aarch64-apple-darwin.tar.gz";
-      hash = "sha256-WMiAMuxEbnKSLZEdjwN3MQLaIMFqYFnPIfZ0S85X8hA=";
+      hash = "sha256-EoqsO8ED7JvOuYJFszVNP+sGQpHYDuSJV1O5F0724Tw=";
     };
   };
   codexAsset =

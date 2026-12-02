@@ -9,19 +9,12 @@ let
   homeDir = config.home.homeDirectory;
 
   codexCli = import ./package.nix { inherit pkgs lib; };
+  sharedWritableRoots = import ../agents/writable-roots.nix homeDir;
 
   writableRoots = [
     "${homeDir}/.codex/skills"
-    "${homeDir}/.cache"
-    "${homeDir}/.cache/pip"
-    "${homeDir}/.cache/uv"
-    "${homeDir}/.cargo"
-    "${homeDir}/.rustup"
-    "${homeDir}/.yarn"
-    "${homeDir}/.npm"
-    "${homeDir}/.local/share/pnpm"
-    "${homeDir}/workspace"
-  ];
+  ]
+  ++ sharedWritableRoots;
 
   codexConfigAttrs = {
     model = "gpt-6.2-sol";
@@ -78,12 +71,12 @@ let
 in
 {
   home.packages = lib.mkAfter [ codexCli ];
-  home.file.".codex/AGENTS.md".source = ./AGENTS.md;
+  home.file.".codex/AGENTS.md".source = ../agents/AGENTS.md;
   home.file.".codex/app-server-daemon/settings.json".text = builtins.toJSON {
     updater.autoUpdateEnabled = false;
   };
-  home.file.".codex/skills/frontend-design".source = ./skills/frontend-design;
-  home.file.".codex/skills/notebook".source = ./skills/notebook;
+  home.file.".codex/skills/frontend-design".source = ../agents/skills/frontend-design;
+  home.file.".codex/skills/notebook".source = ../agents/skills/notebook;
   home.activation.codexWritableRoots = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     for writableRoot in ${lib.escapeShellArgs writableRoots}; do
       run ${pkgs.coreutils}/bin/mkdir -p -- "$writableRoot"

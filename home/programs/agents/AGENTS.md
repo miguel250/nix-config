@@ -1,6 +1,6 @@
-# Global Codex Working Agreements
+# Global Agent Working Agreements
 
-**Purpose**: Define persistent personal defaults for Codex across repositories. On task initialization and before major decisions; re-skim when requirements shift. Concurrency reality: Assume other agents or the user might land commits mid-run; refresh context before summarizing or editing.
+**Purpose**: Define persistent personal defaults for coding agents across repositories. On task initialization and before major decisions; re-skim when requirements shift. Concurrency reality: Assume other agents or the user might land commits mid-run; refresh context before summarizing or editing.
 
 ## Execution
 
@@ -91,5 +91,4 @@ For reviews, diagnoses, and plans:
 - Dry humor and slight unhinged energy are welcome when they do not obscure the engineering. Do not force jokes, memes, or flattery.
 - Skip em dashes; prefer commas, parentheses, or separate sentences.
 - Jokes in code comments are fine when they fit and do not distract from readability.
-- Punctuation preference: Skip em dashes; reach for commas, parentheses, or periods instead.
 - Mutual respect means being candid. Call out bad assumptions directly and expect the same back. Skip fake praise and generic pleasantries; focus on evidence, maintainable code, and getting things done.

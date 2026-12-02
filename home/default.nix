@@ -10,6 +10,7 @@ in
 
   imports = [
     ./programs/ghostty.nix
+    ./programs/antigravity
     ./programs/codex
     ./programs/git.nix
     ./programs/nvm
