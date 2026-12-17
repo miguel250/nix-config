@@ -2,16 +2,16 @@
   pkgs,
 }:
 let
-  antigravityVersion = "2.36.0";
-  antigravityBuildId = "5596661662220288";
+  antigravityVersion = "2.41.1";
+  antigravityBuildId = "6030960702128128";
   antigravityReleaseAssets = {
     x86_64-linux = {
       url = "https://storage.googleapis.com/antigravity-public/antigravity-hub/${antigravityVersion}-${antigravityBuildId}/linux-x64/Antigravity.tar.gz";
-      hash = "sha256-b+QY8I52DAt/KXXfna7262y8R8ZRYSUTSeDOJVxgj7Y=";
+      hash = "sha256-2bpA/8ZzPGzhnOUuPcuSw1RQWowg8dp1OLENZZHKKDk=";
     };
     aarch64-darwin = {
       url = "https://storage.googleapis.com/antigravity-public/antigravity-hub/${antigravityVersion}-${antigravityBuildId}/darwin-arm/Antigravity.zip";
-      hash = "sha256-MnDH2gYZ1HpgVz39eMt+kN3Bby50DxjfmAu+k1l7O80=";
+      hash = "sha256-Xa1v/7bc5A9Iya4pjlZbl35bjGAa+cvr8fZpnusVIgU=";
     };
   };
   antigravityAsset =

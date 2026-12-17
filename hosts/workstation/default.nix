@@ -40,8 +40,8 @@ in
         # This must match the proprietary NVIDIA driver loaded by the host OS.
         gpu.nvidia = {
           enable = true;
-          version = "620.73.04";
-          sha256 = "sha256-tfLi1dqENbMlOTBAFbib9+si/grsjNaQW3puip+bjxs=";
+          version = "620.85.02";
+          sha256 = "sha256-fk2KHmkMo9S5vVZQ0ZRQuGTvlw600Kizp038uEOV5TQ=";
         };
       };
 
