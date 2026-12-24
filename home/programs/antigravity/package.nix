@@ -2,16 +2,16 @@
   pkgs,
 }:
 let
-  antigravityVersion = "2.41.1";
-  antigravityBuildId = "6030960702128128";
+  antigravityVersion = "2.43.1";
+  antigravityBuildId = "4643048328658944";
   antigravityReleaseAssets = {
     x86_64-linux = {
       url = "https://storage.googleapis.com/antigravity-public/antigravity-hub/${antigravityVersion}-${antigravityBuildId}/linux-x64/Antigravity.tar.gz";
-      hash = "sha256-2bpA/8ZzPGzhnOUuPcuSw1RQWowg8dp1OLENZZHKKDk=";
+      hash = "sha256-Ku1ZvFvoxQ32s7dQC6ebhz3M132AhgbofOVPGXHM5Eo=";
     };
     aarch64-darwin = {
       url = "https://storage.googleapis.com/antigravity-public/antigravity-hub/${antigravityVersion}-${antigravityBuildId}/darwin-arm/Antigravity.zip";
-      hash = "sha256-Xa1v/7bc5A9Iya4pjlZbl35bjGAa+cvr8fZpnusVIgU=";
+      hash = "sha256-GwtFKR9wz7gn5NJEfsiLRNScUqng4gr5UI6i7aMp52U=";
     };
   };
   antigravityAsset =
@@ -29,6 +29,12 @@ pkgs.antigravity-hub.overrideAttrs (oldAttrs: {
   passthru = (oldAttrs.passthru or { }) // {
     buildId = antigravityBuildId;
   };
+  # The Linux archive ships antigravity-app, but nixpkgs wraps antigravity in postFixup.
+  postInstall =
+    (oldAttrs.postInstall or "")
+    + pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
+      ln -s antigravity-app "$out/share/antigravity/antigravity"
+    '';
   doInstallCheck = true;
   installCheckPhase =
     if pkgs.stdenv.hostPlatform.isDarwin then
@@ -43,7 +49,7 @@ pkgs.antigravity-hub.overrideAttrs (oldAttrs: {
       ''
         runHook preInstallCheck
         test -x "$out/bin/antigravity"
-        test -x "$out/share/antigravity/antigravity"
+        test -x "$out/share/antigravity/antigravity-app"
         test -x "$out/share/antigravity/resources/bin/language_server"
         test -f "$out/share/applications/antigravity-hub.desktop"
         test -f "$out/share/icons/hicolor/512x512/apps/antigravity.png"
