@@ -10,9 +10,10 @@ let
 
   codexCli = import ./package.nix { inherit pkgs lib; };
   sharedWritableRoots = import ../agents/writable-roots.nix homeDir;
+  skillsTarget = ".codex/skills";
 
   writableRoots = [
-    "${homeDir}/.codex/skills"
+    "${homeDir}/${skillsTarget}"
   ]
   ++ sharedWritableRoots;
 
@@ -53,8 +54,9 @@ let
       ignore_default_excludes = true;
     };
 
+    agents.enabled = true;
+
     features = {
-      multi_agent = true;
       memories = true;
       fast_mode = true;
       js_repl = false;
@@ -70,13 +72,13 @@ let
   codexConfigPath = "${codexDir}/config.toml";
 in
 {
+  imports = [ (import ../agents/skills.nix skillsTarget) ];
+
   home.packages = lib.mkAfter [ codexCli ];
   home.file.".codex/AGENTS.md".source = ../agents/AGENTS.md;
   home.file.".codex/app-server-daemon/settings.json".text = builtins.toJSON {
     updater.autoUpdateEnabled = false;
   };
-  home.file.".codex/skills/frontend-design".source = ../agents/skills/frontend-design;
-  home.file.".codex/skills/notebook".source = ../agents/skills/notebook;
   home.activation.codexWritableRoots = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     for writableRoot in ${lib.escapeShellArgs writableRoots}; do
       run ${pkgs.coreutils}/bin/mkdir -p -- "$writableRoot"

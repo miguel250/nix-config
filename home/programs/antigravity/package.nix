@@ -29,6 +29,10 @@ pkgs.antigravity-hub.overrideAttrs (oldAttrs: {
   passthru = (oldAttrs.passthru or { }) // {
     buildId = antigravityBuildId;
   };
+  # Match Electron's Wayland app ID and X11 class without changing the launcher ID.
+  desktopItems = map (
+    item: item.override { startupWMClass = "antigravity-app"; }
+  ) oldAttrs.desktopItems;
   # The Linux archive ships antigravity-app, but nixpkgs wraps antigravity in postFixup.
   postInstall =
     (oldAttrs.postInstall or "")
@@ -51,7 +55,7 @@ pkgs.antigravity-hub.overrideAttrs (oldAttrs: {
         test -x "$out/bin/antigravity"
         test -x "$out/share/antigravity/antigravity-app"
         test -x "$out/share/antigravity/resources/bin/language_server"
-        test -f "$out/share/applications/antigravity-hub.desktop"
+        grep -Fxq 'StartupWMClass=antigravity-app' "$out/share/applications/antigravity-hub.desktop"
         test -f "$out/share/icons/hicolor/512x512/apps/antigravity.png"
         runHook postInstallCheck
       '';

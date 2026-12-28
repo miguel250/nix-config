@@ -10,9 +10,10 @@ let
 
   antigravityDesktop = import ./package.nix { inherit pkgs; };
   sharedWritableRoots = import ../agents/writable-roots.nix homeDir;
+  skillsTarget = ".gemini/config/skills";
 
   writableRoots = [
-    "${homeDir}/.gemini/config/skills"
+    "${homeDir}/${skillsTarget}"
   ]
   ++ sharedWritableRoots;
 
@@ -24,14 +25,29 @@ let
     };
 
     userSettings = {
-      permissionPreset = "AGENT_PERMISSION_PRESET_DEFAULT";
-      autoExecutionPolicy = "CASCADE_COMMANDS_AUTO_EXECUTION_PROCEED_IN_SANDBOX";
+      permissionPreset = "AGENT_PERMISSION_PRESET_AUTO";
+      autoExecutionPolicy = "CASCADE_COMMANDS_AUTO_EXECUTION_AUTO";
       enableTerminalSandbox = true;
       sandboxAllowNetwork = true;
       nonWorkspaceFileAccessPolicy = "AGENT_SETTING_POLICY_ASK";
       internetAccessPolicy = "AGENT_SETTING_POLICY_ALLOW";
       verboseConversationSteps = true;
       contextUsageIndicatorEnabled = true;
+
+      customThemeSeedsDark = {
+        background = "#141617";
+        codeForegroundOverride = "#a9b665";
+        foregroundOverride = "#d4be98";
+        preset = "Gruvbox Material";
+        primary = "#e78a4e";
+        primaryForegroundOverride = "#141617";
+      };
+
+      orchestratorModel = "MODEL_PLACEHOLDER_M535";
+      orchestratorExecutorModel = "MODEL_PLACEHOLDER_M559";
+
+      # Each host keeps its own Remote Control device name.
+      remoteControlEnabled = true;
 
       globalPermissionGrants = {
         allow = (map (path: "write_file(${path})") writableRoots) ++ [
@@ -45,10 +61,10 @@ let
   antigravityConfigPath = "${homeDir}/.gemini/config/config.json";
 in
 {
+  imports = [ (import ../agents/skills.nix skillsTarget) ];
+
   home.packages = lib.mkAfter [ antigravityDesktop ];
   home.file.".gemini/config/AGENTS.md".source = ../agents/AGENTS.md;
-  home.file.".gemini/config/skills/frontend-design".source = ../agents/skills/frontend-design;
-  home.file.".gemini/config/skills/notebook".source = ../agents/skills/notebook;
   home.activation.antigravityWritableRoots = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     for writableRoot in ${lib.escapeShellArgs writableRoots}; do
       run ${pkgs.coreutils}/bin/mkdir -p -- "$writableRoot"
